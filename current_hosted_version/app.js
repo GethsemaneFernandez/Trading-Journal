@@ -35,7 +35,8 @@
     var saveTrades = props.saveTrades;
 
     var totalMVPHP = useMemo(function () { return (enriched || []).reduce(function (s, p) { return s + (p.mvPHP || 0); }, 0); }, [enriched]);
-    var totalEqPHP = (port.cashPHP || 0) + totalMVPHP;
+    var totalCashPHP = (port.cashPHP || 0) + ((port.cashUSD || 0) * fxRate);
+    var totalEqPHP = totalCashPHP + totalMVPHP;
     var advMetrics = useMemo(function () {
       return E.getAdvancedMetrics ? E.getAdvancedMetrics(trades, funding, fxRate) : null;
     }, [trades, funding, fxRate]);
@@ -110,7 +111,7 @@
         var trUp = trades.filter(function (t) { return t && t.date && t.date <= d; });
         var fuUp = funding.filter(function (f) { return f && f.date && f.date <= d; });
         var snap = E.runPortfolio(trUp, fuUp, psiFee, fxRate);
-        var val = (snap.cashPHP || 0) + (snap.active || []).reduce(function (s, p) { return s + (E.toPHP ? E.toPHP(p.avgNative * p.qty, p.exchange, fxRate) : p.avgNative * p.qty); }, 0);
+        var val = (snap.cashPHP || 0) + ((snap.cashUSD || 0) * fxRate) + (snap.active || []).reduce(function (s, p) { return s + (E.toPHP ? E.toPHP(p.avgNative * p.qty, p.exchange, fxRate) : p.avgNative * p.qty); }, 0);
         return { label: d.slice(5), value: val };
       });
     }, [trades, funding, psiFee, fxRate]);
@@ -210,7 +211,7 @@
           var netFlow = totalDep - totalWdw;
           var topPos = (enriched || []).slice().sort(function (a, b) { return b.mvPHP - a.mvPHP; }).slice(0, 3);
           var rows = [
-            ['Cash ₱', '₱' + f2(port.cashPHP || 0), '#94a3b8'],
+            ['Total Cash (₱)', '₱' + f2(totalCashPHP), '#94a3b8'],
             ['Total Deposited', '₱' + f2(totalDep), '#c7e2f7'],
             ['Total Withdrawn', '₱' + f2(totalWdw), '#5a6472'],
             ['Net Cash Flow', (netFlow >= 0 ? '+' : '') + '₱' + f2(netFlow), netFlow >= 0 ? '#c7e2f7' : '#f43f5e'],
@@ -331,7 +332,7 @@
             prefill: prefill, port: port
           }),
           h('div', { style: { background: 'rgba(255,255,255,0.02)', borderRadius: 8, padding: '10px 12px', border: '1px solid rgba(255,255,255,0.05)', flexShrink: 0 } },
-            h(C.RiskCard, { enriched: enriched, totalMVPHP: totalMVPHP, totalEqPHP: totalEqPHP, cashPHP: (port.cashPHP || 0), isDark: isDark })
+            h(C.RiskCard, { enriched: enriched, totalMVPHP: totalMVPHP, totalEqPHP: totalEqPHP, cashPHP: totalCashPHP, isDark: isDark })
           )
         )
       )
@@ -448,7 +449,8 @@
     var mockEnriched = useMemo(function () { return enrich(mockPort.active); }, [mockPort.active, mktPx, fxRate, psiFee]);
 
     var totalMVPHP = useMemo(function () { return (enriched || []).reduce(function (s, p) { return s + (p.mvPHP || 0); }, 0); }, [enriched]);
-    var totalEqPHP = (port.cashPHP || 0) + totalMVPHP;
+    var totalCashPHP = (port.cashPHP || 0) + ((port.cashUSD || 0) * fxRate);
+    var totalEqPHP = totalCashPHP + totalMVPHP;
     var realPnLPHP = port.realPnLPHP || 0;
     var winRate = port.winRate || 0;
     var roiPct = port.totalDep > 0 ? (realPnLPHP / port.totalDep) * 100 : 0;
@@ -546,7 +548,7 @@
     var sortedTrades = useMemo(function () { return trades.filter(function (t) { return t && typeof t === 'object'; }).slice().sort(function (a, b) { return +(new Date((b.date || '') + 'T' + (b.time || '00:00'))) - (+(new Date((a.date || '') + 'T' + (a.time || '00:00')))); }); }, [trades]);
     var sortedFunding = useMemo(function () { return funding.slice().sort(function (a, b) { return +(new Date(b.date || '')) - (+(new Date(a.date || ''))); }); }, [funding]);
 
-    var cashRatio = (port.cashPHP || 0) / Math.max(totalEqPHP, 1);
+    var cashRatio = totalCashPHP / Math.max(totalEqPHP, 1);
     var cashHudCls = cashRatio > .15 ? 'hud-emerald' : cashRatio < .05 ? 'hud-rose' : 'hud-amber';
 
     return h('div', { style: { height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', zIndex: 1 } },
