@@ -1,0 +1,456 @@
+:root {
+  --bg: #0b1220;
+  --surface: rgba(255, 255, 255, 0.025);
+  --surface-solid: #10192b;
+  --border: rgba(199, 226, 247, 0.1);
+  --border-strong: rgba(199, 226, 247, 0.2);
+  --text: #f1f5f9;
+  --muted: #8fa1b3;
+  --subtle: #5a6472;
+  --accent: #c7e2f7;
+  --accent-dim: rgba(199, 226, 247, 0.1);
+  --amber: #fde047;
+  --gain: #10b981;
+  --loss: #f43f5e;
+  --loss-dim: rgba(244, 63, 94, 0.12);
+  --gain-dim: rgba(16, 185, 129, 0.12);
+  --tab-h: 64px;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+.mono {
+  font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.loss {
+  color: var(--loss);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 8px;
+  background: rgba(16, 25, 43, 0.96);
+  border-bottom: 1px solid rgba(253, 224, 71, 0.25);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.screen {
+  flex: 1;
+  padding: 16px 16px calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.screen-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.screen-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.screen-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+
+.hero-card {
+  background: linear-gradient(160deg, rgba(199, 226, 247, 0.07) 0%, rgba(16, 25, 43, 0.85) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.hero-value {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-card-wide {
+  grid-column: 1 / -1;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.position-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.position-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ticker-symbol {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  background: var(--accent-dim);
+  white-space: nowrap;
+}
+
+.badge-buy {
+  color: var(--gain);
+  border-color: rgba(16, 185, 129, 0.35);
+  background: var(--gain-dim);
+}
+
+.badge-sell {
+  color: var(--loss);
+  border-color: rgba(244, 63, 94, 0.35);
+  background: var(--loss-dim);
+}
+
+.position-pnl {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.position-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.meta-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.trade-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trade-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.trade-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.trade-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.trade-detail {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.3;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--accent);
+}
+
+.input-error {
+  border-color: var(--loss);
+}
+
+.error-text {
+  font-size: 12px;
+  color: var(--loss);
+  line-height: 1.35;
+}
+
+.form-error {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: var(--loss-dim);
+  color: var(--loss);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seg-btn {
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg-btn.active-buy {
+  border-color: var(--gain);
+  background: var(--gain-dim);
+  color: var(--gain);
+}
+
+.seg-btn.active-sell {
+  border-color: var(--loss);
+  background: var(--loss-dim);
+  color: var(--loss);
+}
+
+.primary-btn {
+  min-height: 48px;
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #0b1220;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:active {
+  opacity: 0.9;
+}
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  min-height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+  padding: 6px 10px calc(env(safe-area-inset-bottom, 0px) + 6px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: rgba(11, 18, 32, 0.96);
+  border-top: 1px solid var(--border-strong);
+  backdrop-filter: blur(12px);
+  z-index: 30;
+}
+
+.tab-btn {
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--border);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 24px 12px;
+}
+
+.fallback-box {
+  margin: 24px 16px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: var(--surface-solid);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fallback-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fallback-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}

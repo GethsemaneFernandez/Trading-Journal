@@ -1,3 +1,10 @@
+import { MobileApp } from '../mobile/MobileApp';
+import { ErrorBoundary } from '../mobile/ui/components/ErrorBoundary';
+
 export function App() {
-  return <main>Trading Journal v2</main>;
+  return (
+    <ErrorBoundary>
+      <MobileApp />
+    </ErrorBoundary>
+  );
 }
