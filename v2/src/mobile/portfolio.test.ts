@@ -162,6 +162,25 @@ describe('validateTradeDraft', () => {
     expect(fullSell.valid).toBe(true);
   });
 
+  it('rejects SELL on wrong exchange for a held ticker', () => {
+    const wrongExchange = validateTradeDraft(
+      { exchange: 'NYSE', ticker: 'SM', side: 'SELL', qty: '10', price: '850', date: today },
+      SAMPLE_TRADES,
+      summary,
+      today,
+    );
+    expect(wrongExchange.valid).toBe(false);
+    expect(wrongExchange.errors.exchange).toBe('SM is held on PSE.');
+
+    const rightExchange = validateTradeDraft(
+      { exchange: 'PSE', ticker: 'SM', side: 'SELL', qty: '10', price: '850', date: today },
+      SAMPLE_TRADES,
+      summary,
+      today,
+    );
+    expect(rightExchange.valid).toBe(true);
+  });
+
   it('rejects buying a currently held ticker on a different exchange, allows rebuying closed ticker', () => {
     const conflict = validateTradeDraft(
       { exchange: 'NYSE', ticker: 'SM', side: 'BUY', qty: '1', price: '10', date: today },

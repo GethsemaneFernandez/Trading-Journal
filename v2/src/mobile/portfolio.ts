@@ -146,8 +146,13 @@ export function validateTradeDraft(
   if (draft.side === 'SELL') {
     if (ticker && !held) {
       errors.form = `You do not hold ${ticker}.`;
-    } else if (held && !errors.qty && Math.abs(qty - held.qty) > 1e-9) {
-      errors.qty = `SELL must equal full held quantity (${held.qty}).`;
+    } else if (held) {
+      if (isAllowedExchange(exchange) && held.exchange !== exchange) {
+        errors.exchange = `${ticker} is held on ${held.exchange}.`;
+      }
+      if (!errors.qty && Math.abs(qty - held.qty) > 1e-9) {
+        errors.qty = `SELL must equal full held quantity (${held.qty}).`;
+      }
     }
   } else {
     if (held && isAllowedExchange(exchange) && held.exchange !== exchange) {
