@@ -236,12 +236,12 @@ describe('validateTradeDraft', () => {
 });
 
 describe('architecture boundary', () => {
-  it('engine/ never imports mobile/', () => {
-    const engineDir = path.resolve(__dirname, '../engine');
+  it('shared/engine/ never imports mobile/', () => {
+    const engineDir = path.resolve(__dirname, '../../shared/engine');
     for (const file of fs.readdirSync(engineDir)) {
       if (!file.endsWith('.ts')) continue;
       const content = fs.readFileSync(path.join(engineDir, file), 'utf8');
-      expect(/mobile/i.test(content), `engine/${file} must not reference mobile`).toBe(false);
+      expect(/mobile/i.test(content), `shared/engine/${file} must not reference mobile`).toBe(false);
     }
   });
 });

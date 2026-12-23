@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import * as port from './index';
+import * as port from '@engine';
 
 type AnyEngine = Record<string, unknown> & {
   SEED_TICKERS: unknown;
@@ -37,7 +37,7 @@ type AnyEngine = Record<string, unknown> & {
 };
 
 function loadLegacyEngine(): AnyEngine {
-  const enginePath = path.resolve(__dirname, '../../../current_hosted_version/engine.js');
+  const enginePath = path.resolve(__dirname, '../../current_hosted_version/engine.js');
   const code = fs.readFileSync(enginePath, 'utf8');
   const sandboxWindow: Record<string, unknown> = {};
   const context = vm.createContext({
@@ -277,11 +277,12 @@ describe('pinned legacy bugs (do not fix in parity port)', () => {
 });
 
 describe('engine purity', () => {
-  it('does not reference React, window, document, localStorage, or fetch', () => {
+  it('does not reference React, window, document, localStorage, fetch, or mobile', () => {
+    const engineDir = path.resolve(__dirname, '../../shared/engine');
     const files = ['index.ts', 'types.ts'];
-    const forbidden = /\b(react|window|document|localStorage|fetch)\b/i;
+    const forbidden = /\b(react|window|document|localStorage|fetch|mobile)\b/i;
     for (const f of files) {
-      const src = fs.readFileSync(path.resolve(__dirname, f), 'utf8');
+      const src = fs.readFileSync(path.resolve(engineDir, f), 'utf8');
       expect(forbidden.test(src), `Forbidden token found in ${f}`).toBe(false);
     }
   });

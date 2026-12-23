@@ -1,4 +1,4 @@
-import { f0, f2, S } from '../../../engine';
+import { f0, f2, S } from '@engine';
 import { formatPHP, formatSignedPHP } from '../../portfolio';
 import type { MobilePositionView } from '../../types';
 

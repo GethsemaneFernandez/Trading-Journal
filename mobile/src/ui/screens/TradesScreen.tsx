@@ -1,4 +1,4 @@
-import { f2, S } from '../../../engine';
+import { f2, S } from '@engine';
 import type { MobileTrade } from '../../types';
 
 interface TradesScreenProps {
