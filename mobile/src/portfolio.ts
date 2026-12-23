@@ -1,5 +1,5 @@
-import { calcFee, calculatePositions, toPHP } from '../engine';
-import type { Exchange, FundingEntry, Trade } from '../engine';
+import { calcFee, calculatePositions, toPHP } from '@engine';
+import type { Exchange, FundingEntry, Trade } from '@engine';
 import { ALLOWED_EXCHANGES, FIXED_FX_RATE, SAMPLE_MARKET_PRICES, USE_PSE_FEES } from './sampleData';
 import type {
   AllowedExchange,

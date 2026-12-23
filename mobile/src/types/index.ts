@@ -1,4 +1,4 @@
-import type { ActivePosition, Exchange, FundingEntry, Trade } from '../../engine';
+import type { ActivePosition, Exchange, FundingEntry, Trade } from '@engine';
 
 export type MobileTab = 'home' | 'trades' | 'add';
 
