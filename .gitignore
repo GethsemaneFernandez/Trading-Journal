@@ -5,6 +5,10 @@
 !current_hosted_version/
 !current_hosted_version/**
 
+# Allow v2
+!v2/
+!v2/**
+
 # Allow documentation and config
 !README.md
 !DEPLOYMENT.md
