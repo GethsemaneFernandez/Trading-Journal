@@ -2,6 +2,9 @@
 
 This repository contains an optimized, modularized version of the Basic Trading Journal.
 
+
+link: https://basic-journal.vercel.app/
+
 ## Improvements
 - **Modularized Codebase:** Split the monolithic `index.html` into separate concerns: `engine.js`, `components.js`, `charts.js`, `studyLab.js`, and `app.js`.
 - **Performance Optimization:** Removed in-browser Babel transpilation. All React components are now pre-converted to standard JavaScript (`React.createElement`).
