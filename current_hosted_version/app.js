@@ -589,7 +589,7 @@
           ),
           h('div', null, h('div', { className: "tp", style: { fontSize: 10.5, fontWeight: 900, letterSpacing: '.14em', lineHeight: 1, textShadow: isDark ? '0 0 12px rgba(59,130,246,0.3)' : 'none' } }, "BASIC JOURNAL"), h('div', { className: "mono tf", style: { fontSize: 6.5, letterSpacing: '.1em', marginTop: 1, opacity: 0.8 } }, "V1.5.1-MASSIVE"))
         ),
-        [{ v: 'dashboard', l: 'Dashboard' }, { v: 'ledger', l: 'Ledger' }, { v: 'wallet', l: 'Wallet' }, { v: 'studylab', l: '📐 Study Lab' }, { v: 'sandbox', l: 'Predictor' }].map(function (item) {
+        [{ v: 'dashboard', l: 'Dashboard' }, { v: 'ledger', l: 'Ledger' }, { v: 'wallet', l: 'Wallet' }, { v: 'studylab', l: '📐 Study Lab' }, { v: 'sandbox', l: 'Predictor' }, { v: '3d', l: '3d' }].map(function (item) {
           return h('button', { key: item.v, id: 'nav-' + item.v, onClick: function () { setView(item.v); }, className: 'nl' + (view === item.v ? ' on' : ''), style: item.v === 'studylab' ? { color: view === 'studylab' ? '#a78bfa' : undefined } : undefined }, item.l);
         }),
         h('div', { style: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 5 } },
@@ -702,7 +702,8 @@
               return h('tr', { key: (ff && ff.id) || i, className: "tr-h tdb" }, h('td', { className: "td mono tm", style: { fontSize: 10 } }, (ff && ff.date) || ''), h('td', { className: "td" }, h('span', { className: 'tag tag-' + ((ff && ff.type) === 'DEPOSIT' ? 'dep' : 'wdw') }, (ff && ff.type) || '')), h('td', { className: "td" }, h('span', { className: isU ? 'hud-badge hud-usd-badge' : 'hud-badge hud-php-badge', style: { fontSize: 7 } }, isU ? 'USD' : '₱')), h('td', { className: "td ts", style: { fontFamily: 'Inter,sans-serif', fontWeight: 500 } }, (ff && ff.source) || ''), h('td', { className: "td" }, h(C.N, { v: (ff && ff.type) === 'DEPOSIT' ? ('+' + sm + f2(ff && ff.amount)) : ('−' + sm + f2(ff && ff.amount)), priv: priv, style: { color: (ff && ff.type) === 'DEPOSIT' ? '#c7e2f7' : '#5a6472', fontWeight: 700 } })), h('td', { className: "td tf", style: { fontSize: 9, fontFamily: 'Inter,sans-serif' } }, (ff && ff.note) || '—'));
             })))))),
           view === 'studylab' && h(SL.StudyLabUI, { liveTrades: trades, liveFunding: funding, tickerLists: tickerLists, mktPx: mktPx, setMktPx: setMktPx, psiFee: psiFee, fxRate: fxRate, isDark: isDark, priv: priv, scale: scale, addTicker: addTicker, deleteTicker: deleteTicker, addToast: addToast, doRefresh: doRefresh }),
-        view === 'sandbox' && h(SL.PredictorV42, { enriched: enriched, trades: trades, usePse: psiFee, fxRate: fxRate, save: save, savedScenarios: savedScenarios, setSavedScenarios: setSavedScenarios, addToast: addToast, isDark: isDark, priv: priv, tickerLists: tickerLists })
+        view === 'sandbox' && h(SL.PredictorV42, { enriched: enriched, trades: trades, usePse: psiFee, fxRate: fxRate, save: save, savedScenarios: savedScenarios, setSavedScenarios: setSavedScenarios, addToast: addToast, isDark: isDark, priv: priv, tickerLists: tickerLists }),
+        view === '3d' && window.TruckViewer3D && h(window.TruckViewer3D, { isDark: isDark })
       )
     );
   }
