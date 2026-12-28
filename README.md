@@ -26,3 +26,6 @@ link: https://basic-journal.vercel.app/
 - `studyLab.js`: Multiverse/Mock trading lab components.
 - `app.js`: Main application assembly.
 - `backup_original/`: Contains the original monolithic source code for reference.
+
+
+- the 3d branch is dedicated for integrating 3d assets in my future portfolio
